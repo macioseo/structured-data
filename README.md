@@ -12,9 +12,9 @@ An open, neuro-symbolic framework for building **Enterprise Knowledge Graphs**, 
   - `framework/scripts/validate_owl.py` — OWL 2 logical consistency & entailment checker (`owlready2`).
 - **Multi-Format Ingestion & Entity Grounding:** Pipelines for web pages, PDFs, spreadsheets, and transcripts, grounded against **Google Knowledge Graph** and **Wikidata**.
 
-## How Information Enters the Pipeline (Inputs)
+## Como gerar dados estruturados em escala
 
-All raw data is placed in a project's `sources/` directory alongside a `profile/client-profile.json` configuration (domain, stack, `sameAs` links, and anonymization rules). The multi-format ingestion hub (`framework/ingestion/multiformat_parser.py`) normalizes heterogeneous inputs before ontological synthesis:
+All raw data is placed in a project's `sources/` directory alongside a `profile/client-profile.json` configuration (domain, stack, `sameAs` links, and anonymization rules). The multi-format ingestion hub (`framework/ingestion/multiformat_parser.py`) normalizes heterogeneous inputs **em escala** before ontological synthesis:
 
 - **Web URLs & Sitemaps:** Deterministic extraction of semantic HTML, existing JSON-LD, meta tags, tables, and breadcrumbs.
 - **PDFs, Manuals & Catalogs:** Numeric specification, regulatory compliance, and warranty extraction (via `pdfplumber`).
