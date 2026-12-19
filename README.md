@@ -12,6 +12,28 @@ An open, neuro-symbolic framework for building **Enterprise Knowledge Graphs**, 
   - `framework/scripts/validate_owl.py` — OWL 2 logical consistency & entailment checker (`owlready2`).
 - **Multi-Format Ingestion & Entity Grounding:** Pipelines for web pages, PDFs, spreadsheets, and transcripts, grounded against **Google Knowledge Graph** and **Wikidata**.
 
+## How Information Enters the Pipeline (Inputs)
+
+All raw data is placed in a project's `sources/` directory alongside a `profile/client-profile.json` configuration (domain, stack, `sameAs` links, and anonymization rules). The multi-format ingestion hub (`framework/ingestion/multiformat_parser.py`) normalizes heterogeneous inputs before ontological synthesis:
+
+- **Web URLs & Sitemaps:** Deterministic extraction of semantic HTML, existing JSON-LD, meta tags, tables, and breadcrumbs.
+- **PDFs, Manuals & Catalogs:** Numeric specification, regulatory compliance, and warranty extraction (via `pdfplumber`).
+- **Documents (Google Docs, DOCX, Markdown, TXT):** Institutional narratives, author credentials (`Person`, `hasCredential`, `knowsAbout`), objections, and reviews.
+- **Spreadsheets (Google Sheets, XLSX, CSV):** Tabular conversion into `OfferCatalog`, `ProductGroup`, and variant matrices.
+- **YouTube Videos & Transcripts:** `VideoObject` modeling, chapters, technical evidence, and `FAQPage` pairs.
+
+## Output Artifacts & How to Use Them
+
+For each validated entity or domain scope, the framework produces structured deliverables in `entities/`:
+
+1. **`ontology.ttl` & `*-shapes.ttl`** — Domain OWL 2 TBox and Closed-World SHACL shapes. *Use for:* logical consistency checks (`validate_owl.py`) and data completeness gates (`validate_shacl.py`).
+2. **`knowledge-graph.jsonld`** — Full internal ABox graph with provenance (`PROV-O`), epistemic status, personas, and compatibility rules. *Use for:* loading into RDF triplestores, querying via `SPARQL`, and grounding hybrid **RAG** pipelines.
+3. **`knowledge-graph.md`** — Human-readable documentation with Mermaid diagrams, triples (`Subject -> Predicate -> Object`), and trade-offs. *Use for:* stakeholder alignment and architecture reviews.
+4. **`schema-markup.jsonld`** — Public `Schema.org 30.1` payload in 5 `@id`-linked layers. *Use for:* validation against `validate_schema.py` and Google Rich Results / Merchant Listings.
+5. **`schema-ssr-snippet.html`** — Production-ready `<script type="application/ld+json">` block with XSS escaping (`<` -> `\u003c`). *Use for:* direct **SSR/SSG** injection (never via GTM).
+6. **`implementation-guide.md`** — Stack-specific engineering guide and Jira tickets. *Use for:* frontend, BFF, MarTech, and QA handoff.
+7. **`<client>-dados-estruturados-google-docs.md`** — Consolidated delivery document ready to paste into **Google Docs**, organized by URL with implementation notes and JSON-LD blocks.
+
 ## Quick Start
 
 ```bash
