@@ -1,0 +1,50 @@
+{
+  "$schema": "./schema-client-profile.json",
+  "clientId": "template-ecommerce",
+  "clientName": "Nome da Empresa E-commerce S/A",
+  "clientAlias": "Nome Fantasia",
+  "businessType": "OnlineStore",
+  "schemaType": "OnlineStore",
+  "taxID": "00.000.000/0001-00",
+  "domain": "https://www.lojaexemplo.com.br",
+  "canonicalBase": "https://www.lojaexemplo.com.br",
+  "currency": "BRL",
+  "language": "pt-BR",
+  "country": "BR",
+  "reviewPseudonymPrefix": "REV",
+  "telephone": "+55 11 0000-0000",
+  "address": {
+    "streetAddress": "Avenida Exemplo, 1000",
+    "addressLocality": "São Paulo",
+    "addressRegion": "SP",
+    "postalCode": "01000-000",
+    "addressCountry": "BR"
+  },
+  "sameAs": [
+    "https://instagram.com/lojaexemplo",
+    "https://facebook.com/lojaexemplo",
+    "https://linkedin.com/company/lojaexemplo"
+  ],
+  "frontendStack": "VTEX IO / Shopify / Next.js",
+  "taggingStack": {
+    "gtm": true,
+    "cmp": "OneTrust / Cookiebot",
+    "rum": "Google Analytics 4"
+  },
+  "shippingPolicy": {
+    "defaultMethod": "Transportadora Expressa",
+    "freeShippingThreshold": 199.00,
+    "storePickup": false
+  },
+  "returnPolicy": {
+    "days": 7,
+    "method": "https://schema.org/ReturnByMail",
+    "fees": "https://schema.org/FreeReturn"
+  },
+  "productTaxonomy": {
+    "required": true,
+    "ptBR": "https://www.google.com/basepages/producttype/taxonomy-with-ids.pt-BR.txt",
+    "enUS": "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt"
+  },
+  "forbiddenCompetitors": []
+}

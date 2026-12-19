@@ -1,0 +1,46 @@
+{
+  "$schema": "./schema-client-profile.json",
+  "clientId": "template-professional",
+  "professionalName": "Dr. Nome do Profissional",
+  "professionalType": "LegalService",
+  "schemaType": ["Person", "LegalService"],
+  "licenseNumber": "OAB/SP 123.456",
+  "domain": "https://www.profissionaladvocacia.com.br",
+  "canonicalBase": "https://www.profissionaladvocacia.com.br",
+  "language": "pt-BR",
+  "country": "BR",
+  "telephone": "+55 11 99999-9999",
+  "email": "contato@profissionaladvocacia.com.br",
+  "address": {
+    "streetAddress": "Rua Oscar Freire, 500",
+    "addressLocality": "São Paulo",
+    "addressRegion": "SP",
+    "postalCode": "01426-000",
+    "addressCountry": "BR"
+  },
+  "sameAs": [
+    "https://linkedin.com/in/profissional",
+    "https://lattes.cnpq.br/0000000000000000",
+    "https://jusbrasil.com.br/advogado/profissional"
+  ],
+  "credentials": [
+    {
+      "type": "EducationalOccupationalCredential",
+      "credentialCategory": "degree",
+      "name": "Doutorado em Direito Tributário",
+      "recognizedBy": "Universidade de São Paulo (USP)"
+    }
+  ],
+  "knowsAbout": [
+    "Direito Tributário",
+    "Planejamento Sucessório",
+    "Compliance Empresarial"
+  ],
+  "services": [
+    {
+      "name": "Planejamento Tributário Empresarial",
+      "serviceType": "LegalService",
+      "description": "Assessoria jurídica consultiva para otimização fiscal lícita de sociedades empresárias."
+    }
+  ]
+}

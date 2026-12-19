@@ -1,0 +1,11 @@
+*.jar
+
+.idea/
+.ipynb_checkpoints/
+target/
+venv/
+
+triples*/
+
+aact.zip
+aact/

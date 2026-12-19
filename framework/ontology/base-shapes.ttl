@@ -1,0 +1,51 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix eske: <https://framework.skema.internal/ontology/core#> .
+
+# =============================================================================
+# SHACL CLOSED-WORLD VALIDATION SHAPES (COMPLETENESS & INTEGRITY)
+# =============================================================================
+
+eske:ProductShape a sh:NodeShape ;
+    sh:targetClass schema:Product ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Product must have at least one schema:name (string)." ;
+    ] ;
+    sh:property [
+        sh:path schema:image ;
+        sh:minCount 1 ;
+        sh:message "Product must have at least one schema:image." ;
+    ] .
+
+eske:OrganizationShape a sh:NodeShape ;
+    sh:targetClass schema:Organization ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Organization must have schema:name." ;
+    ] ;
+    sh:property [
+        sh:path schema:url ;
+        sh:minCount 1 ;
+        sh:message "Organization must have schema:url." ;
+    ] .
+
+eske:EpistemicAssertionShape a sh:NodeShape ;
+    sh:targetClass eske:EpistemicAssertion ;
+    sh:property [
+        sh:path eske:evidenceStatus ;
+        sh:minCount 1 ;
+        sh:in ( "Hypothesis" "Declared" "Observed" "Inferred" "Validated" "Rejected" "Expired" ) ;
+        sh:message "evidenceStatus must be one of the 7 allowed epistemic states." ;
+    ] ;
+    sh:property [
+        sh:path eske:source ;
+        sh:minCount 1 ;
+        sh:message "EpistemicAssertion must declare eske:source." ;
+    ] .

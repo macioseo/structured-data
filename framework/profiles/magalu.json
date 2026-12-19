@@ -1,0 +1,61 @@
+{
+  "$schema": "./schema-client-profile.json",
+  "clientId": "magalu",
+  "clientName": "Magazine Luiza S/A",
+  "clientAlias": "Magalu",
+  "businessType": "Corporation",
+  "schemaType": "Corporation",
+  "taxID": "47.960.950/1088-36",
+  "domain": "https://www.magazineluiza.com.br",
+  "canonicalBase": "https://www.magazineluiza.com.br",
+  "currency": "BRL",
+  "language": "pt-BR",
+  "country": "BR",
+  "reviewPseudonymPrefix": "MGL",
+  "telephone": "0800 773 3838",
+  "address": {
+    "streetAddress": "Rua Arnulfo de Lima, 2385 - Vila Santa Cruz",
+    "addressLocality": "Franca",
+    "addressRegion": "SP",
+    "postalCode": "14403-471",
+    "addressCountry": "BR"
+  },
+  "sameAs": [
+    "https://twitter.com/magalu",
+    "https://www.facebook.com/magazineluiza",
+    "https://instagram.com/magazineluiza",
+    "https://br.pinterest.com/magalu/",
+    "https://www.youtube.com/magalu",
+    "https://pt.wikipedia.org/wiki/Magazine_Luiza",
+    "https://www.wikidata.org/wiki/Q6729864"
+  ],
+  "frontendStack": "Next.js SSR/SSG",
+  "taggingStack": {
+    "gtm": true,
+    "partytown": true,
+    "cmp": "Securiti.ai",
+    "abTesting": "VWO",
+    "rum": "Datadog RUM",
+    "protocol": "HTTP/3"
+  },
+  "shippingPolicy": {
+    "defaultMethod": "Entrega Full Magazine Luiza",
+    "freeShippingThreshold": 0.00,
+    "storePickup": true
+  },
+  "returnPolicy": {
+    "days": 7,
+    "method": "https://schema.org/ReturnByMail",
+    "fees": "https://schema.org/FreeReturn"
+  },
+  "forbiddenCompetitors": [
+    "amazon",
+    "kindle",
+    "prime video",
+    "mercado livre",
+    "shopee",
+    "americanas",
+    "casas bahia",
+    "ponto frio"
+  ]
+}

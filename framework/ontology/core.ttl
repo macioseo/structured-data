@@ -1,0 +1,73 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+@prefix eske: <https://framework.skema.internal/ontology/core#> .
+
+<https://framework.skema.internal/ontology/core> a owl:Ontology ;
+    rdfs:label "Enterprise Semantic Knowledge Engine Core TBox"@en ;
+    rdfs:comment "Base OWL 2 RL ontology separating Things, Values, Events, Roles, and Provenance (PROV-O), aligned with No-UNA and OWA."@en ;
+    owl:versionInfo "1.0.0" .
+
+# =============================================================================
+# 1. TOP-LEVEL SEPARATION: THINGS, VALUES, EVENTS, ROLES
+# =============================================================================
+
+eske:Thing a owl:Class ;
+    rdfs:label "Canonical Entity (Thing)"@en .
+
+eske:Value a owl:Class ;
+    rdfs:label "Typed Value / Measurement"@en .
+
+eske:Event a owl:Class ;
+    rdfs:label "Temporal Event"@en .
+
+eske:Role a owl:Class ;
+    rdfs:label "Contextual Role"@en .
+
+# Disjointness axioms to prevent ontological collapse
+[] a owl:AllDisjointClasses ;
+    owl:members ( eske:Thing eske:Value eske:Event eske:Role ) .
+
+# =============================================================================
+# 2. CORE DOMAIN CLASSES (ANTI-COLLAPSE)
+# =============================================================================
+
+eske:Product a owl:Class ; rdfs:subClassOf eske:Thing .
+eske:ProductGroup a owl:Class ; rdfs:subClassOf eske:Thing .
+eske:ProductVariant a owl:Class ; rdfs:subClassOf eske:Thing .
+eske:Organization a owl:Class ; rdfs:subClassOf eske:Thing .
+eske:Person a owl:Class ; rdfs:subClassOf eske:Thing .
+eske:Offer a owl:Class ; rdfs:subClassOf eske:Role .
+eske:JourneyEvent a owl:Class ; rdfs:subClassOf eske:Event .
+eske:QuantitativeValue a owl:Class ; rdfs:subClassOf eske:Value .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( eske:Product eske:ProductGroup eske:ProductVariant eske:Organization eske:Person ) .
+
+# =============================================================================
+# 3. EPISTEMIC STATUS & PROVENANCE (PROV-O)
+# =============================================================================
+
+eske:EpistemicAssertion a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Epistemic Assertion"@en .
+
+eske:evidenceStatus a owl:DatatypeProperty ;
+    rdfs:domain eske:EpistemicAssertion ;
+    rdfs:range xsd:string .
+
+eske:observedAt a owl:DatatypeProperty ;
+    rdfs:range xsd:dateTime .
+
+eske:source a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+# =============================================================================
+# 4. NO-UNA SUPPORT (EXPLICIT DISTINCTNESS)
+# =============================================================================
+# Instances of distinct canonical entities in ABox files SHOULD declare
+# owl:differentFrom or group via owl:AllDifferent to prevent reasoner merging.

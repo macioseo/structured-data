@@ -1,0 +1,44 @@
+{
+  "$schema": "./schema-client-profile.json",
+  "clientId": "template-institutional",
+  "clientName": "Empresa Corporativa B2B Ltda.",
+  "clientAlias": "Nome Fantasia B2B",
+  "businessType": "Organization",
+  "schemaType": "Corporation",
+  "taxID": "00.000.000/0001-00",
+  "domain": "https://www.empresab2b.com.br",
+  "canonicalBase": "https://www.empresab2b.com.br",
+  "currency": "BRL",
+  "language": "pt-BR",
+  "country": "BR",
+  "telephone": "+55 11 3000-0000",
+  "email": "contato@empresab2b.com.br",
+  "address": {
+    "streetAddress": "Avenida Paulista, 1500 - 10º Andar",
+    "addressLocality": "São Paulo",
+    "addressRegion": "SP",
+    "postalCode": "01310-100",
+    "addressCountry": "BR"
+  },
+  "sameAs": [
+    "https://linkedin.com/company/empresab2b",
+    "https://youtube.com/@empresab2b",
+    "https://pt.wikipedia.org/wiki/EmpresaB2B"
+  ],
+  "leadership": [
+    {
+      "name": "Nome do CEO/Fundador",
+      "jobTitle": "Chief Executive Officer & Founder",
+      "linkedin": "https://linkedin.com/in/ceofundador",
+      "knowsAbout": ["Transformação Digital", "Inteligência Artificial", "SaaS Enterprise"]
+    }
+  ],
+  "servicesOffered": [
+    {
+      "id": "consultoria-ia",
+      "name": "Consultoria Estratégica em Inteligência Artificial",
+      "serviceType": "ConsultingService",
+      "areaServed": "Brasil e América Latina"
+    }
+  ]
+}
